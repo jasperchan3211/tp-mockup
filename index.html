@@ -478,7 +478,7 @@ footer{padding:24px var(--px) 32px;font-size:12px;color:var(--mute);text-align:c
   /* hero carousel */
   var sl=$('#slides'),dots=$$('#dots button'),ctr=$('#ctr'),n=dots.length;
   function setOn(i){dots.forEach(function(d,k){d.classList.toggle('on',k===i)});ctr.textContent=(i+1)+' / '+n}
-  var raf;sl.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){setOn(Math.round(sl.scrollLeft/sl.clientWidth))})},{passive:true});
+  sl.addEventListener('scroll',function(){setOn(Math.round(sl.scrollLeft/sl.clientWidth))},{passive:true});
   dots.forEach(function(d,k){d.addEventListener('click',function(){sl.scrollTo({left:k*sl.clientWidth,behavior:'smooth'})})});
   setOn(0);
 
