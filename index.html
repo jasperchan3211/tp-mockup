@@ -242,6 +242,40 @@ details p{padding:0 0 16px;color:var(--mute);font-size:16px}
 .fin .mini{display:flex;justify-content:center;gap:8px;margin:16px 0}
 .fin .mini div{width:68px;border-radius:var(--r2);overflow:hidden;background:#fff}
 .fin .mini .pic{display:block;aspect-ratio:4/3;background-size:cover;background-position:center}
+/* v6 restored: howto, people wall, compare, trust stack */
+.hw{display:grid;gap:24px;margin-top:24px}
+.hc{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:start}
+.hc .tx .n{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--eyebrow);margin-bottom:4px}
+.hc .tx h3{margin-bottom:8px}
+.hc .tx p{font-size:14px;color:var(--mute);line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{font-size:12px;font-weight:700;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 12px}
+.wall{padding-left:0;padding-right:0;overflow:hidden}
+.wall .in{padding:0 var(--px)}
+.wr{overflow:hidden;margin-top:8px;touch-action:pan-y}
+.wt{display:flex;width:max-content;animation:mq 60s linear infinite}
+.wr.rev .wt{animation-direction:reverse;animation-duration:70s}
+.wr.paused .wt,.wr:hover .wt{animation-play-state:paused}
+.ph2{position:relative;flex:0 0 auto;height:176px;margin-right:8px;border-radius:var(--r2);overflow:hidden;background:var(--slate)}
+.ph2 img{height:100%;width:auto;max-width:none}
+.ph2 span{position:absolute;left:8px;bottom:8px;font-size:12px;font-weight:800;color:#fff;background:rgba(16,19,80,.82);border-radius:99px;padding:2px 12px}
+.cmpw{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;margin-top:24px}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;table-layout:fixed;line-height:1.35}
+.cmp th,.cmp td{padding:12px 8px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere}
+.cmp tbody tr:last-child td,.cmp tbody tr:last-child th{border-bottom:0}
+.cmp th:first-child,.cmp td:first-child{text-align:left;width:25%;font-weight:700;color:var(--navy)}
+.cmp thead th{font-size:12px;color:var(--navy);font-weight:800;background:#fff}
+.cmp .us{background:var(--tier);font-weight:600;color:var(--navy)}
+.cmp thead .us{background:var(--navy);color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cmp svg.i{display:block;margin:0 auto 4px;width:20px;height:20px}
+.cmp .y svg.i{color:var(--green)}
+.cmp .x svg.i{color:var(--cta)}
+.cmp .m svg.i{color:var(--mute)}
+.nb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:24px 0}
+.nb div{background:#fff;text-align:center;padding:16px 8px}
+.nb b{display:block;font-size:26px;font-weight:800;color:var(--navy);letter-spacing:-.04em;line-height:1.1}
+.nb span{font-size:12px;color:var(--mute);font-weight:600;line-height:1.3;display:block;margin-top:4px}
 /* sticky + whatsapp */
 .sticky{position:fixed;left:50%;bottom:0;transform:translate(-50%,0);width:100%;max-width:480px;background:#fff;box-shadow:0 -8px 24px rgba(16,19,80,.1);padding:12px var(--px) calc(12px + env(safe-area-inset-bottom));display:flex;gap:16px;align-items:center;z-index:50;transition:transform .25s}
 .sticky.off{transform:translate(-50%,110%)}
@@ -254,7 +288,7 @@ details p{padding:0 0 16px;color:var(--mute);font-size:16px}
 .wa svg.i .acc{fill:#fff}
 body.nostk .wa{opacity:0;pointer-events:none;transform:translateY(16px)}
 footer{padding:24px var(--px) 32px;font-size:12px;color:var(--mute);text-align:center}
-@media (prefers-reduced-motion:reduce){.mqt{animation:none}.mq{overflow-x:auto}.pin:before{animation:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.mqt,.wt{animation:none}.mq,.wr{overflow-x:auto}.pin:before{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -406,6 +440,19 @@ footer{padding:24px var(--px) 32px;font-size:12px;color:var(--mute);text-align:c
   <div style="margin-top:32px"><a class="btn" href="#builder" data-jump="builder">Choose your bundle <small>2 pillows from RM258</small></a></div>
 </section>
 
+<!-- HOW TO -->
+<section id="howto" class="slatebg">
+  <div class="eyebrow">How to use it</div>
+  <h2>Four ways, zero head bobbing</h2>
+  <p class="sub" style="margin-bottom:0">Short clips from our Newbie Lens creator series. Tap the speaker for sound.</p>
+  <div class="hw">
+    <div class="hc"><div class="vc"><video muted loop playsinline autoplay preload="metadata" poster="assets/nl_travel_four_ways.jpg" src="assets/nl_travel_four_ways.mp4"></video><button class="mute" aria-label="Tap for sound" type="button"><span><svg class="i" aria-hidden="true"><use href="#ic-sound-off"/></svg></span></button></div><div class="tx"><span class="n">One pillow, four ways</span><h3>Seated rest, desk nap, headrest, chest support</h3><p>It is not only a neck pillow. Pull it around, lean it on a desk, put it behind your head or hug it against your chest.</p><div class="chips"><span>Seated rest</span><span>Desk nap</span><span>Headrest</span><span>Chest support</span></div></div></div>
+    <div class="hc"><div class="vc"><video muted loop playsinline autoplay preload="metadata" poster="assets/nl_travel_head_bobbing.jpg" src="assets/nl_travel_head_bobbing.mp4"></video><button class="mute" aria-label="Tap for sound" type="button"><span><svg class="i" aria-hidden="true"><use href="#ic-sound-off"/></svg></span></button></div><div class="tx"><span class="n">The head bobbing problem</span><h3>Economy sleep, solved</h3><p>Trying to sleep on a plane, shown before and after. The head bob is why most of us wake up with a sore neck.</p><div class="chips"><span>Plane</span><span>Economy seat</span><span>No head drop</span></div></div></div>
+    <div class="hc"><div class="vc"><video muted loop playsinline autoplay preload="metadata" poster="assets/nl_neck_everywhere.jpg" src="assets/nl_neck_everywhere.mp4"></video><button class="mute" aria-label="Tap for sound" type="button"><span><svg class="i" aria-hidden="true"><use href="#ic-sound-off"/></svg></span></button></div><div class="tx"><span class="n">Everywhere</span><h3>Not just for planes</h3><p>Plane, car, desk, side sleep, headrest. One pillow covers most of the places you end up dozing off.</p><div class="chips"><span>Plane</span><span>Car</span><span>Desk</span><span>Side sleep</span><span>Headrest</span></div></div></div>
+  </div>
+  <p class="fine">Clips are short cuts of the Newbie Lens edits. [Confirm the uses listed match the full clips]</p>
+</section>
+
 <!-- 6 USES -->
 <section class="mu" id="uses">
   <div class="eyebrow">Where you will use it</div>
@@ -419,6 +466,13 @@ footer{padding:24px var(--px) 32px;font-size:12px;color:var(--mute);text-align:c
   <a class="btn" href="#builder" data-jump="builder" data-pack-jump="2">Choose your bundle <small>Buy 1 Get 1 Free, RM258</small></a>
 </section>
 
+<!-- PEOPLE -->
+<section class="wall cream" id="people">
+  <div class="in"><div class="eyebrow">Real people using it</div><h2>On necks, in seats, on desks</h2><p class="sub" style="margin-bottom:16px">Buyer photos, creator shots and our own shoot. Drag or let it drift.</p></div>
+  <div class="wr" id="wr1"><div class="wt"><div class="ph2"><img src="assets/sozoo_wear_IMG_9500.jpg" alt="Model wearing the pillow, facing camera" loading="lazy" height="176" width="117"><span>Photo shoot</span></div><div class="ph2"><img src="assets/rev_133_0.jpg" alt="Buyer photo of the black pillow on a bed" loading="lazy" height="176" width="99"><span>Buyer photo</span></div><div class="ph2"><img src="assets/xmas-vid-t03.webp" alt="Creator holding the Jaserie travel pillow" loading="lazy" height="176" width="99"><span>Creator</span></div><div class="ph2"><img src="assets/sozoo_wear_DSC08779.jpg" alt="Model wearing the pillow, side view" loading="lazy" height="176" width="117"><span>Photo shoot</span></div><div class="ph2"><img src="assets/rev_160_1.jpg" alt="Buyer holding the pillow, logo visible" loading="lazy" height="176" width="132"><span>Buyer photo</span></div><div class="ph2"><img src="assets/use_seated.jpg" alt="Woman asleep on a plane with the pillow" loading="lazy" height="176" width="245"><span>On a flight</span></div><div class="ph2"><img src="assets/rev_103_0.jpg" alt="Buyer photo of the black pillow" loading="lazy" height="176" width="99"><span>Buyer photo</span></div></div></div>
+  <div class="wr rev" id="wr2"><div class="wt"><div class="ph2"><img src="assets/Screenshot-2024-12-26-at-11.30.08-AM.png" alt="Creator with the pillow on a plane" loading="lazy" height="176" width="99"><span>Creator</span></div><div class="ph2"><img src="assets/sozoo_wear_IMG_9501.jpg" alt="Model wearing the pillow, three-quarter view" loading="lazy" height="176" width="117"><span>Photo shoot</span></div><div class="ph2"><img src="assets/rev_134_0.jpg" alt="Buyer photo, close-up of the logo side" loading="lazy" height="176" width="99"><span>Buyer photo</span></div><div class="ph2"><img src="assets/xmas-vid-t02.webp" alt="Creator wearing the Jaserie travel pillow" loading="lazy" height="176" width="99"><span>Creator</span></div><div class="ph2"><img src="assets/sozoo_wear_DSC08770.jpg" alt="Model wearing the pillow, profile" loading="lazy" height="176" width="117"><span>Photo shoot</span></div><div class="ph2"><img src="assets/rev_58_1.jpg" alt="Buyer photo of the pillow carry bag" loading="lazy" height="176" width="99"><span>Buyer photo</span></div><div class="ph2"><img src="assets/use_neck.jpg" alt="Woman on a plane with the pillow on her neck" loading="lazy" height="176" width="99"><span>On a flight</span></div></div></div>
+</section>
+
 <!-- 7 REVIEWS -->
 <section id="reviews" class="slatebg">
   <div class="eyebrow">Reviews</div><h2>4.9 stars &middot; 1,800+ reviews</h2>
@@ -428,15 +482,31 @@ footer{padding:24px var(--px) 32px;font-size:12px;color:var(--mute);text-align:c
   <p class="fine">Buyer names are masked. Quotes are trimmed excerpts of the original reviews. [Confirm the rating and review count are for this exact Travel Pillow]</p>
 </section>
 
+<!-- COMPARE -->
+<section id="compare">
+  <div class="eyebrow">Compare</div><h2>Vs inflatable and U-shaped foam</h2><p class="sub" style="margin-bottom:0">The two you probably have open in other tabs.</p>
+  <div class="cmpw"><table class="cmp">
+    <thead><tr><th scope="col"><span class="sr">Feature</span></th><th class="us" scope="col">Jaserie</th><th scope="col">Inflatable</th><th scope="col">U-foam</th></tr></thead>
+    <tbody><tr><th scope="row">Holds your head</th><td class="us y"><svg class="i" aria-hidden="true"><use href="#ic-check"/></svg>Raised, contoured sides</td><td class="x"><svg class="i" aria-hidden="true"><use href="#ic-cross"/></svg>Air shifts</td><td class="m"><svg class="i" aria-hidden="true"><use href="#ic-partial"/></svg>Head can tip sideways</td></tr><tr><th scope="row">Back-of-neck support</th><td class="us y"><svg class="i" aria-hidden="true"><use href="#ic-check"/></svg>Yes</td><td class="x"><svg class="i" aria-hidden="true"><use href="#ic-cross"/></svg>No</td><td class="x"><svg class="i" aria-hidden="true"><use href="#ic-cross"/></svg>Generic</td></tr><tr><th scope="row">Ready to use</th><td class="us y"><svg class="i" aria-hidden="true"><use href="#ic-check"/></svg>Nothing to blow up</td><td class="x"><svg class="i" aria-hidden="true"><use href="#ic-cross"/></svg>Inflate every time</td><td class="y"><svg class="i" aria-hidden="true"><use href="#ic-check"/></svg>Ready</td></tr><tr><th scope="row">Packs small</th><td class="us m"><svg class="i" aria-hidden="true"><use href="#ic-partial"/></svg>Rolls into carry bag</td><td class="y"><svg class="i" aria-hidden="true"><use href="#ic-check"/></svg>Smallest</td><td class="x"><svg class="i" aria-hidden="true"><use href="#ic-cross"/></svg>Bulky</td></tr><tr><th scope="row">Other uses</th><td class="us y"><svg class="i" aria-hidden="true"><use href="#ic-check"/></svg>Neck, back, desk nap</td><td class="x"><svg class="i" aria-hidden="true"><use href="#ic-cross"/></svg>Neck only</td><td class="x"><svg class="i" aria-hidden="true"><use href="#ic-cross"/></svg>Neck only</td></tr><tr><th scope="row">Cover</th><td class="us y"><svg class="i" aria-hidden="true"><use href="#ic-check"/></svg>Unzips to wash</td><td class="m"><svg class="i" aria-hidden="true"><use href="#ic-partial"/></svg>Wipe</td><td class="m"><svg class="i" aria-hidden="true"><use href="#ic-partial"/></svg>Varies</td></tr><tr><th scope="row">Price</th><td class="us "><b>RM105 to RM129 each</b> on B1F1 and B2G2</td><td class="">Often cheaper</td><td class="">Varies</td></tr></tbody>
+  </table></div>
+  <p class="fine">Inflatable and U-foam columns describe the general type, not a specific brand. [Verify before publishing]</p>
+</section>
+
 <!-- 8 TRUST -->
 <section id="trust" class="cream">
-  <div class="eyebrow">Need help choosing?</div>
-  <h2>Ask our team</h2>
-  <p class="brand"><span class="ibox"><svg class="i" aria-hidden="true"><use href="#ic-malaysia"/></svg></span><span><b>Jaserie is a Malaysian brand.</b> Ask us about fit, colours or delivery on WhatsApp.</span></p>
+  <div class="eyebrow">Why trust us</div>
+  <h2>A Malaysian brand you can message</h2>
+  <p class="brand"><span class="ibox"><svg class="i" aria-hidden="true"><use href="#ic-malaysia"/></svg></span><span><b>Jaserie has been a Malaysian brand since 2019.</b> Ask us about fit, colours or delivery on WhatsApp.</span></p>
+  <div class="nb">
+    <div><b>1,800+</b><span>reviews</span></div>
+    <div><b>4.9</b><span>average stars</span></div>
+    <div><b>2019</b><span>Malaysian brand since</span></div>
+  </div>
   <div class="gt">
-    <div><svg class="i" aria-hidden="true"><use href="#ic-shield"/></svg><span><b>Free replacement if something is wrong</b>Damaged, defective or wrong items reported within 7 days of delivery. [Confirm policy]</span></div>
+    <div><svg class="i" aria-hidden="true"><use href="#ic-shield"/></svg><span><b>7-day free replacement</b>Damaged, defective or wrong item? Tell us on WhatsApp within 7 days of delivery with photos and we replace it free. [Confirm policy]</span></div>
+    <div><svg class="i" aria-hidden="true"><use href="#ic-lock"/></svg><span><b>Secure payment</b>Pay on our checkout. We never see your card details. [Confirm the payment methods to show]</span></div>
     <div><svg class="i" aria-hidden="true"><use href="#ic-truck"/></svg><span><b>Free shipping in Malaysia</b>Both bundles qualify. [Delivery days: confirm with ops]</span></div>
-    <div><svg class="i" aria-hidden="true"><use href="#ic-chat"/></svg><span><b>Real people on WhatsApp</b>Not sure on fit? <a href="https://wa.me/601156264992">Ask us about fit on WhatsApp</a></span></div>
+    <div><svg class="i" aria-hidden="true"><use href="#ic-chat"/></svg><span><b>Real people on WhatsApp</b>Not sure on fit or firmness? <a href="https://wa.me/601156264992">Ask us about fit on WhatsApp</a></span></div>
   </div>
 </section>
 
@@ -560,6 +630,7 @@ footer{padding:24px var(--px) 32px;font-size:12px;color:var(--mute);text-align:c
     var t;function pause(){box.classList.add('paused');clearTimeout(t)}function resume(){clearTimeout(t);t=setTimeout(function(){box.classList.remove('paused')},2500)}
     box.addEventListener('touchstart',pause,{passive:true});box.addEventListener('touchend',resume,{passive:true});box.addEventListener('touchcancel',resume,{passive:true})}
   loopify($('#mq'),$('#mqt'));
+  $$('.wr').forEach(function(w){loopify(w,w.querySelector('.wt'))});
   /* lightbox: tap a marquee clip to enlarge with sound */
   var lb=$('#lb'),lbv=null;
   function openLb(c){lbv=document.createElement('video');lbv.setAttribute('playsinline','');lbv.controls=true;lbv.loop=true;lbv.src=c.querySelector('video').getAttribute('src');lb.appendChild(lbv);lbv.muted=false;lb.classList.add('on');lbv.play().catch(function(){lbv.muted=true;lbv.play()})}
@@ -569,12 +640,12 @@ footer{padding:24px var(--px) 32px;font-size:12px;color:var(--mute);text-align:c
   $('#lbx').addEventListener('click',closeLb);lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb()});
   /* fit clip: tap for sound */
-  $$('.fitclip .vc').forEach(function(v){var vid=v.querySelector('video'),b=v.querySelector('.mute');
+  $$('.fitclip .vc,.hc .vc').forEach(function(v){var vid=v.querySelector('video'),b=v.querySelector('.mute');
     b.addEventListener('click',function(e){e.stopPropagation();vid.muted=!vid.muted;if(!vid.muted)vid.play();b.firstChild.innerHTML=IC(vid.muted?'sound-off':'sound-on');b.setAttribute('aria-label',vid.muted?'Tap for sound':'Mute')});
     vid.addEventListener('click',function(){b.click()})});
   /* play only what is on screen */
   var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.play&&v.play().catch(function(){})}else{v.pause()}})},{threshold:.2});
-  $$('.mc video,.fitclip video').forEach(function(v){io.observe(v)});
+  $$('.mc video,.fitclip video,.hc video').forEach(function(v){io.observe(v)});
 })();
 </script>
 </body>
